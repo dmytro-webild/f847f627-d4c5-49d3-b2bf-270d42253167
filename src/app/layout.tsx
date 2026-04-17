@@ -6,19 +6,20 @@ import "@/lib/gsap-setup";
 import { ServiceWrapper } from "@/components/ServiceWrapper";
 import Tag from "@/tag/Tag";
 import { getVisualEditScript } from "@/utils/visual-edit-script";
+import { Public_Sans } from "next/font/google";
 
-const halant = Halant({
-  variable: "--font-halant",
+
+
+export const metadata: Metadata = { title: 'Ferlex | Advanced Clinical Botanical Skincare', description: 'Transform your skin with Ferlex. We combine rare botanical purity with clinical, science-backed precision for radiant, healthy results.' };
+
+const publicSans = Public_Sans({
+  variable: "--font-public-sans",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
 });
-
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
 });
-
-export const metadata: Metadata = { title: 'Ferlex | Advanced Clinical Botanical Skincare', description: 'Transform your skin with Ferlex. We combine rare botanical purity with clinical, science-backed precision for radiant, healthy results.' };
 
 export default function RootLayout({
   children,
@@ -28,9 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <ServiceWrapper>
-        <body
-          className={`${halant.variable} ${inter.variable} antialiased`}
-        >
+        <body className={`${publicSans.variable} ${inter.variable} antialiased`}>
           <Tag />
           {children}
           <script
